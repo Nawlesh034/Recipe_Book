@@ -20,10 +20,13 @@ export function intersectById(lists) {
   );
 
   // Build lookup table for quick access
-  const mealMap = {};
-  lists.flat().forEach(meal => {
+const mealMap = {};
+
+for (let list of lists) {
+  for (let meal of list) {
     mealMap[meal.idMeal] = meal;
-  });
+  }
+}
 
   // Return the actual meal objects in the common set
   return commonIds.map(id => mealMap[id]);
